@@ -8,7 +8,7 @@ pipeline {
         IMAGE_NAME = 'moattaz/backend-gestion-projets'
     }
     stages {
-        stage('Récupération du code') {
+        stage('GIT') {
             steps {
                 git branch: 'back',
                     credentialsId: 'github-credentials',
@@ -18,6 +18,30 @@ pipeline {
         stage('Build') {
             steps {
                 sh 'mvn clean compile'
+            }
+        }
+        stage('Tests') {
+            steps {
+                sh 'mvn test'
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
+                }
+            }
+        }
+        stage('SonarQube') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=$SONAR_AUTH_TOKEN'
+                }
+            }
+        }
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
             }
         }
         stage('Package') {
