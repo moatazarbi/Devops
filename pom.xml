@@ -35,6 +35,9 @@
         <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
         <sonar.projectKey>Gestion-Projets-Backend</sonar.projectKey>
         <sonar.projectName>Gestion Projets Backend</sonar.projectName>
+         <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
+         <sonar.projectKey>gestion-projets-backend</sonar.projectKey>
+         <sonar.projectName>Gestion Projets Backend</sonar.projectName>
     </properties>
     <dependencies>
         <dependency>
