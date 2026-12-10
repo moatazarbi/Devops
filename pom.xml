@@ -35,7 +35,7 @@
 
         <!-- SonarQube : le token n'est JAMAIS mis ici, Jenkins le fournit -->
         <sonar.host.url>http://192.168.33.10:9000</sonar.host.url>
-        <sonar.projectKey>gestion-projets-backend</sonar.projectKey>
+        <sonar.projectKey>Gestion-Projets-Backend</sonar.projectKey>
         <sonar.projectName>Gestion Projets Backend</sonar.projectName>
         <sonar.coverage.exclusions>**/entity/**,**/BackendApplication.java</sonar.coverage.exclusions>
     </properties>
